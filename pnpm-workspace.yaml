@@ -1,2 +1,16 @@
 packages:
   - apps/web
+
+auditConfig:
+  ignoreGhsas:
+    # 以下 react-router 漏洞仅在 v7.18+ 修复，v6 无修复版本；升级 v7 需单独迁移，迁移后移除这些条目。
+    # - GHSA-wrjc-x8rr-h8h6：<Link>/useNavigate 反斜杠开放重定向。站内唯一的动态跳转目标是登录页 returnTo，
+    #   已由 isSafeReturnPath 拒绝 //、/\、/%5C 开头及含空白/控制字符的路径。
+    # - GHSA-7m2v-44vx-v55w：redirect() 中的制表符开放重定向。前端不使用 loader/action 与 redirect()。
+    # - GHSA-337j-9hxr-rhxg：SSR hydration 的 deserializeErrors 构造函数注入。前端为纯 SPA，不使用 SSR/hydrationData。
+    # - GHSA-x8j4-g9rr-8j87：matchPath/matchRoutes 尾斜杠 ReDoS。路由匹配只在浏览器端针对当前用户自己的 URL 执行，
+    #   构造的链接最多卡住打开它的标签页，不影响服务端。
+    - GHSA-wrjc-x8rr-h8h6
+    - GHSA-7m2v-44vx-v55w
+    - GHSA-337j-9hxr-rhxg
+    - GHSA-x8j4-g9rr-8j87
