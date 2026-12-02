@@ -14,6 +14,16 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
 
+// 只接受站内绝对路径：拒绝 //、/\、/%5C 开头（可被解析为外部地址）以及含空白或控制字符的路径。
+function isSafeReturnPath(path: string) {
+  if (!path.startsWith("/") || /^\/(?:[/\\]|%5c)/i.test(path) || /\s/.test(path)) return false
+  for (const char of path) {
+    const code = char.charCodeAt(0)
+    if (code < 0x20 || code === 0x7f) return false
+  }
+  return true
+}
+
 export function LoginPage() {
   useUiLanguage()
 
@@ -76,8 +86,7 @@ export function LoginPage() {
     typeof location.state === "object" && location.state !== null && "from" in location.state
       ? String((location.state as { from?: unknown }).from || "")
       : ""
-  const returnTo =
-    requestedPath.startsWith("/") && !requestedPath.startsWith("//") ? requestedPath : "/"
+  const returnTo = isSafeReturnPath(requestedPath) ? requestedPath : "/"
   const turnstileRequired = !!publicSettings.data?.turnstileEnabled
   if (me.data?.user) return <Navigate to={returnTo} replace />
   return (
