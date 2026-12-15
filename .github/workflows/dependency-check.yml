@@ -4,9 +4,21 @@ on:
   schedule:
     - cron: '0 0 * * 1' # 每周一运行
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'apps/web/package.json'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/dependency-check.yml'
+
+permissions:
+  contents: read
 
 jobs:
-  check-dependencies:
+  check-go:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,6 +28,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version-file: apps/api/go.mod
+          cache-dependency-path: apps/api/go.sum
 
       - name: Check Go vulnerabilities
         run: |
@@ -23,19 +36,27 @@ jobs:
           go install golang.org/x/vuln/cmd/govulncheck@latest
           govulncheck ./...
 
+  check-web:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
 
-      - name: Enable pnpm
-        run: corepack enable
-
-      - name: Install pnpm
-        run: corepack prepare pnpm@10.28.2 --activate
+      - name: Install web dependencies
+        run: pnpm install --frozen-lockfile --filter lanqin-email-web...
 
       - name: Check npm vulnerabilities
-        run: |
-          cd apps/web
-          pnpm install
-          pnpm audit --audit-level moderate
+        working-directory: apps/web
+        run: pnpm audit --audit-level moderate
