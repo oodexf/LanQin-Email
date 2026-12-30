@@ -9,6 +9,7 @@ on:
     paths:
       - 'apps/api/**'
       - 'apps/web/package.json'
+      - 'apps/web/scripts/create-lanqin-theme.mjs'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -34,7 +35,9 @@ jobs:
         run: |
           cd apps/api
           go install golang.org/x/vuln/cmd/govulncheck@latest
-          govulncheck ./...
+          for arch in amd64 arm64; do
+            GOOS=linux GOARCH="$arch" CGO_ENABLED=0 govulncheck ./...
+          done
 
   check-web:
     runs-on: ubuntu-latest
@@ -45,7 +48,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10.28.2
+          version: 10.34.10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -60,3 +63,9 @@ jobs:
       - name: Check npm vulnerabilities
         working-directory: apps/web
         run: pnpm audit --audit-level moderate
+
+      - name: Audit standalone theme starter
+        run: |
+          node apps/web/scripts/create-lanqin-theme.mjs "$RUNNER_TEMP/lanqin-theme-starter"
+          cd "$RUNNER_TEMP/lanqin-theme-starter"
+          pnpm audit --audit-level moderate

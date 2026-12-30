@@ -12,7 +12,9 @@
 ![Dovecot](https://img.shields.io/badge/Dovecot-4B8BBE)
 ![Rspamd](https://img.shields.io/badge/Rspamd-FFD045)
 
-LanQin Email 是一个自建邮箱 Webmail 全栈方案：前端使用 React + TypeScript + shadcn/ui，后端使用 Go + SQLite，部署时可用单容器集成 API、Web、Nginx、Postfix、Dovecot、Rspamd。
+LanQin Email 是一套可自托管的邮箱系统。前端使用 React 和 TypeScript，后端使用 Go，邮件服务由 Postfix、Dovecot 和 Rspamd 组成。默认使用 SQLite，也可选择 PostgreSQL 或 MySQL。
+
+[快速开始](#快速开始) · [部署指南](./deploy/README.md) · [React 主题](#react-主题) · [开放 API](./docs/API.md) · [加密备份](./docs/backup.md) · [开发与验证](#开发与验证)
 
 交流群组：[Telegram 群组](https://t.me/+EhII7MSyi3QwNDQ5)
 
@@ -22,7 +24,8 @@ LanQin Email 是一个自建邮箱 Webmail 全栈方案：前端使用 React + T
 - **邮箱增强**：联系人、签名、收件规则（包括收件后自动转发）、发件人黑名单、邮件统计、归档已读、清空回收站/垃圾邮件。
 - **多域名/多邮箱**：域名管理、DKIM 密钥生成、DNS 记录展示与检测、邮箱账号、地址别名投递（不是用户收件后的自动转发）、无人收件开关。
 - **账号与权限**：邮箱密码登录、Linux.do OAuth2 SSO、会话管理（改密码会撤销其他会话；管理员重置密码会撤销全部会话并停用该用户的 API Token）、TOTP 两步验证（关闭需验证当前密码）、Cloudflare Turnstile、用户自助申请邮箱、权限组/RBAC，并可按权限组限制附件大小、发信频率与邮箱数量。
-- **管理员面板**：概览清单、用户/权限组/域名/邮箱/别名/全部邮件管理、系统设置、邮件模板、SMTP 测试。
+- **邮箱接入**：在本地邮箱、只读共享邮箱和外部 IMAP 账户间切换。外部账户可选择本地同步或远程直连。
+- **管理后台**：管理用户、权限组、域名、邮箱、别名、邮件及系统设置，配置邮件模板、测试 SMTP。邮箱前台和管理后台可以分别预览、应用 React 主题。
 - **邮件服务栈**：Postfix 投递、Dovecot IMAP/POP3、Rspamd 反垃圾与 DKIM 签名、Maildir 到 SQLite 同步。
 - **部署友好**：默认 all-in-one 单容器，也提供多容器 stack 方便调试 Postfix/Dovecot/Rspamd。
 
@@ -36,23 +39,52 @@ LanQin Email 是一个自建邮箱 Webmail 全栈方案：前端使用 React + T
 | ![管理后台系统概览](./docs/screenshots/admin-preview.png) | ![第三方客户端配置](./docs/screenshots/client-preview.png) |
 | 管理用户、权限组、域名、邮箱、别名、系统设置与发送审计。 | 一键查看 IMAP / POP3 / SMTP 服务器、端口、安全方式与账号信息。 |
 
+## React 主题
+
+[使用 GitHub 开发模板](https://github.com/LanQin996/LanQin-Email-Theme-Starter/generate) · [提交社区主题](https://github.com/LanQin996/LanQin-Email-Themes/issues/new?template=submit-theme.yml) · [审核规范](https://github.com/LanQin996/LanQin-Email-Themes/blob/main/REVIEW_POLICY.md)
+
+模板提供独立预览、打包和签名发布工作流。每个版本单独申请审核，合并后还需收录到签名索引才算上架。[首版市场索引 market-1798461019](https://github.com/LanQin996/LanQin-Email-Themes/releases/tag/market-1798461019)。
+
+**只想换自己的主题？** 在「个人中心 → 账户资料 → 界面设置 → 邮箱主题」中选择跟随站点默认、经典、工作台、极简收件箱、墨笺，或超级管理员已开放的签名主题。点击「保存主题」后，下次重载生效，请先保存草稿。仅影响自己登录后的邮箱和个人中心，不改变登录页、注册页、管理后台或其他账号。所选主题不可用时跟随站点默认。可用 `/profile?layout=classic` 临时恢复经典。
+
+**管理站点主题？** 在「系统设置 → 外观与主题 → 主题中心」分别预览和应用前后台默认主题。极简收件箱仅限前台。独立核验发布者公钥并在 API 配置 `LANQIN_THEME_PUBLIC_KEYS` 后，超级管理员可上传签名 ZIP 或从公开 GitHub Release 安装。安装不会自动应用，也不会自动开放给用户；请审查后按前台安装包逐个开启「允许用户选择」。详见[管理与恢复指南](./docs/layouts.md)。
+
+**主题中心 → 主题市场（v1.6.0）：** 可预览纸序（前后台）和青屿（仅前台）。两款官方包随 API 嵌入并校验，超级管理员首次安装也无需联网。新旧版本可并存，升级和回退都需手动应用。
+
+**社区主题：** 默认信任官方市场公钥。只有超级管理员点击「同步社区目录」才会拉取索引。关闭「允许主题市场和 GitHub 联网」会阻止同步、下载和检查更新，但已验签的缓存和已安装主题仍可用，**不等于撤销主题**。详见[信任配置与停用方法](docs/layouts.md#community-catalog)。
+
+**想开发自己的主题？** 从对应版本的 GitHub Release 下载并解压 `LanQin-React-Theme-Starter-<tag>.zip`。这是带冻结锁文件 `pnpm-lock.yaml` 的开发工程，**不能上传安装**。准备 Node.js 24 LTS 和 pnpm 10.34.10，在含 `package.json` 的目录执行最后两条命令。也可从仓库根目录执行全部四条命令，在仓库旁创建独立工程：
+
+```sh
+pnpm --dir apps/web run create:theme ../../../my-lanqin-theme
+cd ../my-lanqin-theme
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开 Vite 输出的本地地址，点击「官方组件库 → front.reader」复制示例，或直接编辑 `src/themes/ink/views.tsx`。邮件操作由主程序提供。审查后的源码可以随 Web 构建发布，也可另行生成签名 ZIP。
+
+**升级至 v1.5.0：** 修复切换主题后进入 `/profile` 时独立的 `profile-*.js` 加载失败问题。请同步更新 Web、API 和代理规则。降级前先恢复内置默认主题，撤销对用户开放的 ZIP。缓存和回退步骤见[管理与恢复指南](./docs/layouts.md)。
+
+[主题开发完整指南](./docs/themes.md) · [官方组件速查](./apps/web/scripts/theme-starter/COMPONENTS.md) · [墨笺源码](./apps/web/src/themes/ink/) · [English guide](./docs/themes.en.md)
+
 ## 目录结构
 
 ```text
 .
-├── apps/api              # Go API、SQLite schema、邮件同步与业务逻辑
-├── apps/web              # React/Vite Webmail 与管理后台
-├── deploy                # Docker Compose、镜像构建、Postfix/Dovecot/Rspamd 配置
-└── .github/workflows     # Docker 镜像发布流水线
+├── apps/api              # Go API、数据库支持和邮件处理
+├── apps/web              # React/Vite 邮箱、管理界面、主题 SDK 和脚手架
+├── deploy                # Compose 配置、镜像构建和邮件服务配置
+├── docs                  # API、部署、主题开发和备份指南
+└── .github/workflows     # 持续集成和发布工作流
 ```
 
 ## 环境要求
 
 ### 开发环境
 
-- Go 1.27+
-- Node.js 20+
-- pnpm 10.28.2（可通过 corepack 启用）
+- API：Go 1.27.5 或更高版本，以 [go.mod](./apps/api/go.mod) 为准。
+- Web 和主题开发：Node.js 24 LTS、pnpm 10.34.10。独立主题工程打包还需要系统 `tar` 命令。
 
 ### 部署环境
 
@@ -80,7 +112,7 @@ go run ./cmd/server
 ```bash
 cd apps/web
 corepack enable
-corepack prepare pnpm@10.28.2 --activate
+corepack prepare pnpm@10.34.10 --activate
 pnpm install
 pnpm run dev
 ```
@@ -98,7 +130,8 @@ pnpm run dev
 
 ```bash
 cd deploy
-cp .env.example .env
+# 仅首次创建，保留已有配置
+if [ ! -e .env ]; then cp .env.example .env; fi
 # 修改 .env：域名、访问地址、管理员邮箱、管理员密码等
 docker compose pull
 docker compose up -d
@@ -191,6 +224,9 @@ SMTP 每日额度按**收件人数**扣减，一封发给 10 个地址的邮件�
 | `LANQIN_ALLOW_INSECURE_HTTP` | 是否允许非 HTTPS Cookie，本地调试可开；同时决定是否放通 localhost 跨域 | `false` |
 | `LANQIN_TRUSTED_PROXY_COUNT` | API 前面可信反向代理的层数。`0` 表示忽略转发头、只用 TCP 对端地址；本仓库 compose 由 Nginx 反代，因此设为 `1` | `0` |
 | `LANQIN_OPEN_REGISTRATION` | 是否开放注册 | `false` |
+| `LANQIN_THEME_MARKET_ENABLED` | 是否允许超级管理员开启主题联网操作；`false` 或非法值强制关闭 | `true` |
+| `LANQIN_THEME_CATALOG_PUBLIC_KEY` | 留空信任官方市场公钥；可用单个 Ed25519 公钥（SPKI DER 的 Base64）覆盖，或用 `off` 禁用社区目录和已安装社区模块 | 空 |
+| `LANQIN_THEME_PUBLIC_KEYS` | 手动上传 ZIP 和从 GitHub 安装时独立信任的发布者公钥，多个用逗号分隔 | 空 |
 | `LANQIN_TWO_FACTOR_ENABLED` | 2FA 功能总开关 | `false` |
 | `LANQIN_TURNSTILE_ENABLED` | 是否启用 Turnstile | `false` |
 | `LANQIN_SMTP_HOST` / `LANQIN_SMTP_PORT` | Webmail 发信 SMTP | `127.0.0.1` / `25` |
@@ -244,19 +280,15 @@ SMTP 每日额度按**收件人数**扣减，一封发给 10 个地址的邮件�
 
 ## 开发与验证
 
+从仓库根目录开始。以下 Bash 命令在子 Shell 中执行 API 检查，不会改变后续 Web 命令的工作目录。
+
 ```bash
-# API 测试
-cd apps/api
-go test ./...
-
-# Web 检查与构建
-cd apps/web
-pnpm run check
-
-# 单容器源码构建验证
-cd deploy
-docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+(cd apps/api && gofmt -l . && go vet ./... && go test ./...)
+pnpm install --frozen-lockfile --filter lanqin-email-web...
+pnpm --dir apps/web run check
 ```
+
+`gofmt -l .` 不应输出文件名。Web 完整检查包括组件规范、多语言、ESLint、格式、主题测试、TypeScript 和生产构建。需要验证 Docker 源码构建时，请使用独立的测试环境和配置，参阅[部署指南](./deploy/README.md)。
 
 ## 生产注意事项
 

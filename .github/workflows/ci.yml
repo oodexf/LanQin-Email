@@ -42,12 +42,12 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10.28.2
+          version: 10.34.10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
@@ -85,6 +85,15 @@ jobs:
             gofmt -d .
             exit 1
           fi
+
+      - name: Verify theme developer archive and signed example
+        env:
+          LANQIN_TEST_THEME_ASSETS: ${{ runner.temp }}/theme-assets
+          LANQIN_TEST_THEME_TAG: v0.0.0-ci
+        run: |
+          python3 .github/scripts/build-theme-assets.py "$LANQIN_TEST_THEME_TAG" "$LANQIN_TEST_THEME_ASSETS"
+          cd apps/api
+          go test ./internal/app -run '^TestReleaseThemeInstall$' -count=1
 
       - name: Vet api
         working-directory: apps/api

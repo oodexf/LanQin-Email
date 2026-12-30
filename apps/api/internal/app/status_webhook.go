@@ -186,6 +186,11 @@ func (a *App) statusWebhookDialContext(ctx context.Context, network, address str
 	return dialPublicOnly(ctx, network, address, "status webhook")
 }
 
+// dialPublicHost is upstream's name for the public-only dialer (used by theme releases).
+func dialPublicHost(ctx context.Context, network, address string) (net.Conn, error) {
+	return dialPublicOnly(ctx, network, address, "remote")
+}
+
 // dialPublicOnly resolves the host itself and connects only when every resolved
 // address is a public unicast IP, so DNS rebinding cannot reach internal services.
 func dialPublicOnly(ctx context.Context, network, address, label string) (net.Conn, error) {

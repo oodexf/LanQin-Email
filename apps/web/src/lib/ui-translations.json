@@ -1,4 +1,303 @@
 {
+  "无法加载已安装主题": {
+    "zh-TW": "無法載入已安裝佈景主題",
+    "en": "Could not load installed themes"
+  },
+  "签名不可用": { "zh-TW": "簽章無法使用", "en": "Signature unavailable" },
+  "允许用户选择": { "zh-TW": "允許使用者選擇", "en": "Allow users to select" },
+  "无法更新主题开放状态": {
+    "zh-TW": "無法更新佈景主題開放狀態",
+    "en": "Could not update theme availability"
+  },
+  "邮箱主题": { "zh-TW": "信箱佈景主題", "en": "Mailbox theme" },
+  "跟随站点默认": { "zh-TW": "跟隨網站預設值", "en": "Use site default" },
+  "主题不可用": { "zh-TW": "佈景主題無法使用", "en": "Theme unavailable" },
+  "保存主题": { "zh-TW": "儲存佈景主題", "en": "Save theme" },
+  "主题已保存，重新加载页面后生效": {
+    "zh-TW": "佈景主題已儲存，重新載入頁面後生效",
+    "en": "Theme saved. Reload the page to apply it."
+  },
+  "安装与管理主题": { "zh-TW": "安裝與管理佈景主題", "en": "Install and manage themes" },
+  "手动上传 ZIP 或从 GitHub 安装需配置受信任发布者公钥：": {
+    "zh-TW": "手動上傳 ZIP 或從 GitHub 安裝需設定受信任發行者公鑰：",
+    "en": "For manual ZIP uploads or GitHub installs, configure trusted publisher keys: "
+  },
+  "主题市场": { "zh-TW": "佈景主題市集", "en": "Theme marketplace" },
+  "官方": { "zh-TW": "官方", "en": "Official" },
+  "社区": { "zh-TW": "社群", "en": "Community" },
+  "手动安装": { "zh-TW": "手動安裝", "en": "Manual install" },
+  "可更新": { "zh-TW": "可更新", "en": "Updates" },
+  "检查官方更新": { "zh-TW": "檢查官方更新", "en": "Check official updates" },
+  "正在加载主题市场": { "zh-TW": "正在載入佈景主題市集", "en": "Loading theme marketplace…" },
+  "无法加载主题市场": {
+    "zh-TW": "無法載入佈景主題市集",
+    "en": "Could not load the theme marketplace"
+  },
+  "同步社区目录": { "zh-TW": "同步社群目錄", "en": "Sync community catalog" },
+  "正在同步目录…": { "zh-TW": "正在同步目錄…", "en": "Syncing catalog…" },
+  "外观与主题": { "zh-TW": "外觀與佈景主題", "en": "Appearance & themes" },
+  "允许主题市场和 GitHub 联网": {
+    "zh-TW": "允許佈景主題市集和 GitHub 連網",
+    "en": "Allow marketplace and GitHub connections"
+  },
+  "按需联网": { "zh-TW": "按需連網", "en": "On request only" },
+  "仅限离线操作": { "zh-TW": "僅限離線操作", "en": "Offline only" },
+  "部署配置已禁止主题联网": {
+    "zh-TW": "部署設定已禁止佈景主題連網",
+    "en": "Offline only · locked by deployment"
+  },
+  "无法确认联网状态，已暂停联网操作": {
+    "zh-TW": "無法確認連網狀態，已暫停連網操作",
+    "en": "Network setting unavailable. Online actions are paused."
+  },
+  "更改联网设置被拒绝": {
+    "zh-TW": "變更連網設定遭拒",
+    "en": "Permission to change the network setting was denied."
+  },
+  "无法保存联网设置，请重试": {
+    "zh-TW": "無法儲存連網設定，請重試",
+    "en": "Could not save the network setting. Try again."
+  },
+  "需要联网": { "zh-TW": "需要連網", "en": "Requires network access" },
+  "GitHub 请求已达上限，请稍后再试": {
+    "zh-TW": "GitHub 請求已達上限，請稍後再試",
+    "en": "GitHub rate limit reached. Please try again later."
+  },
+  "离线安装": { "zh-TW": "離線安裝", "en": "Install offline" },
+  "可更新版本：{0}": { "zh-TW": "可更新版本：{0}", "en": "Available updates: {0}" },
+  "当前目录中没有可安装的更新": {
+    "zh-TW": "目前目錄中沒有可安裝的更新",
+    "en": "No updates to install from the current catalog."
+  },
+  "内置官方市场公钥": { "zh-TW": "內建官方市集公鑰", "en": "Built-in official catalog key" },
+  "自定义市场公钥": { "zh-TW": "自訂市集公鑰", "en": "Custom catalog key" },
+  "自定义公钥不改变官方目录地址。": {
+    "zh-TW": "自訂公鑰不會變更官方目錄位址。",
+    "en": "A custom key does not change the official catalog URL."
+  },
+  "社区目录及已安装的社区主题已禁用": {
+    "zh-TW": "社群目錄及已安裝的社群佈景主題已停用",
+    "en": "Community catalog and installed community themes are disabled."
+  },
+  "市场公钥无效，社区主题不可用": {
+    "zh-TW": "市集公鑰無效，社群佈景主題無法使用",
+    "en": "Invalid catalog key. Community themes are unavailable."
+  },
+  "无法确认市场公钥，社区目录不可用": {
+    "zh-TW": "無法確認市集公鑰，社群目錄無法使用",
+    "en": "Catalog key status unknown. Community catalog unavailable."
+  },
+  "已缓存社区目录 #{0}": { "zh-TW": "已快取社群目錄 #{0}", "en": "Cached community catalog #{0}" },
+  "暂无有效社区目录缓存": {
+    "zh-TW": "目前沒有有效的社群目錄快取",
+    "en": "No valid community catalog cached"
+  },
+  "社区目录已同步": { "zh-TW": "社群目錄已同步", "en": "Community catalog synced" },
+  "同步失败，请检查市场公钥和网络后重试": {
+    "zh-TW": "同步失敗，請檢查市集公鑰與網路後重試",
+    "en": "Sync failed. Check the marketplace public key and network, then try again."
+  },
+  "搜索主题、作者或版本": {
+    "zh-TW": "搜尋佈景主題、作者或版本",
+    "en": "Search themes, authors or versions"
+  },
+  "筛选主题": { "zh-TW": "篩選佈景主題", "en": "Filter themes" },
+  "没有匹配的主题": { "zh-TW": "沒有符合的佈景主題", "en": "No matching themes" },
+  "投稿主题": { "zh-TW": "投稿佈景主題", "en": "Submit a theme" },
+  "举报主题": { "zh-TW": "檢舉佈景主題", "en": "Report theme" },
+  "验签安装后可预览": {
+    "zh-TW": "驗證簽章並安裝後即可預覽",
+    "en": "Preview after signature verification and installation"
+  },
+  "更新日志": { "zh-TW": "更新日誌", "en": "Changelog" },
+  "最低 SDK：{0}": { "zh-TW": "最低 SDK：{0}", "en": "Requires SDK {0} or later" },
+  "已审核源码": { "zh-TW": "已審核原始碼", "en": "Reviewed source" },
+  "无法检查主题更新，请稍后重试": {
+    "zh-TW": "無法檢查佈景主題更新，請稍後再試",
+    "en": "Could not check for theme updates. Try again later."
+  },
+  "升级邮箱服务端后，可离线安装新版官方主题。": {
+    "zh-TW": "升級信箱伺服器後，可離線安裝新版官方佈景主題。",
+    "en": "Upgrade the mail server to install the new official themes offline."
+  },
+  "该发行版的官方主题资源不完整，无法确认是否有更新": {
+    "zh-TW": "此發行版本的官方佈景主題資源不完整，無法確認是否有更新",
+    "en": "Some official theme assets are missing from this release. Update status is unknown."
+  },
+  "未发现更新的官方主题": {
+    "zh-TW": "未發現較新的官方佈景主題",
+    "en": "No newer official themes found."
+  },
+  "作者：{0}": { "zh-TW": "作者：{0}", "en": "By {0}" },
+  "已安装": { "zh-TW": "已安裝", "en": "Installed" },
+  "有新版本": { "zh-TW": "有新版本", "en": "Update available" },
+  "未安装": { "zh-TW": "未安裝", "en": "Not installed" },
+  "前台预览": { "zh-TW": "前台預覽", "en": "Preview mailbox" },
+  "后台预览": { "zh-TW": "後台預覽", "en": "Preview admin" },
+  "管理": { "zh-TW": "管理", "en": "Manage" },
+  "并存安装": { "zh-TW": "並存安裝", "en": "Install alongside" },
+  "安装": { "zh-TW": "安裝", "en": "Install" },
+  "正在加载主题预览": { "zh-TW": "正在載入佈景主題預覽", "en": "Loading theme preview…" },
+  "已安装。默认主题和用户可选范围未改变。": {
+    "zh-TW": "已安裝。預設佈景主題和使用者可選範圍未變更。",
+    "en": "Installed. The default theme and user choices are unchanged."
+  },
+  "官方主题无需配置公钥。安装不会替换旧版、切换默认主题或自动开放给用户。": {
+    "zh-TW": "官方佈景主題無需設定公鑰。安裝不會取代舊版、切換預設佈景主題或自動開放給使用者。",
+    "en": "Official themes need no key setup. Installation keeps older versions, leaves defaults unchanged and does not grant users access."
+  },
+  "原生主题可访问邮箱数据，仅安装已审查的可信代码。": {
+    "zh-TW": "原生佈景主題可存取信箱資料，僅安裝已審查的可信程式碼。",
+    "en": "Native themes can access mailbox data. Only install trusted, reviewed code."
+  },
+  "主题 ZIP（最大 1 MiB）": {
+    "zh-TW": "佈景主題 ZIP（上限 1 MiB）",
+    "en": "Theme ZIP (max 1 MiB)"
+  },
+  "请选择不超过 1 MiB 的 ZIP 文件": {
+    "zh-TW": "請選擇不超過 1 MiB 的 ZIP 檔案",
+    "en": "Choose a ZIP file up to 1 MiB"
+  },
+  "上传并安装": { "zh-TW": "上傳並安裝", "en": "Upload and install" },
+  "GitHub 公开仓库": { "zh-TW": "GitHub 公開儲存庫", "en": "Public GitHub repository" },
+  "版本标签（留空取最新正式版）": {
+    "zh-TW": "版本標籤（留空取得最新正式版）",
+    "en": "Tag (leave blank for latest release)"
+  },
+  "查询发布资源": { "zh-TW": "查詢發行資源", "en": "Find release assets" },
+  "正在查询发布资源": { "zh-TW": "正在查詢發行資源", "en": "Finding release assets…" },
+  "无法获取发布资源，请检查仓库与标签": {
+    "zh-TW": "無法取得發行資源，請檢查儲存庫與標籤",
+    "en": "Could not load assets. Check the repository and tag."
+  },
+  "没有可安装的 ZIP 资源": { "zh-TW": "沒有可安裝的 ZIP 資源", "en": "No eligible ZIP assets" },
+  "下载并安装": { "zh-TW": "下載並安裝", "en": "Download and install" },
+  "正在验证并安装主题": {
+    "zh-TW": "正在驗證並安裝佈景主題",
+    "en": "Verifying and installing theme…"
+  },
+  "已安装，请预览后应用": {
+    "zh-TW": "已安裝，請預覽後套用",
+    "en": "Installed. Preview before applying"
+  },
+  "主题格式错误或签名不受信任": {
+    "zh-TW": "佈景主題格式錯誤或簽章不受信任",
+    "en": "Invalid theme format or untrusted signature"
+  },
+  "主题安装失败": { "zh-TW": "佈景主題安裝失敗", "en": "Could not install theme" },
+  "使用中": { "zh-TW": "使用中", "en": "In use" },
+  "卸载主题": { "zh-TW": "解除安裝佈景主題", "en": "Uninstall theme" },
+  "确认卸载主题？": { "zh-TW": "確認解除安裝佈景主題？", "en": "Uninstall this theme?" },
+  "无法卸载主题，请刷新后重试": {
+    "zh-TW": "無法解除安裝佈景主題，請重新整理後再試",
+    "en": "Could not uninstall theme. Refresh and try again."
+  },
+  "墨笺": { "zh-TW": "墨箋", "en": "Ink" },
+  "官方组件库": { "zh-TW": "官方元件庫", "en": "Component library" },
+  "基础控件": { "zh-TW": "基礎控制項", "en": "Primitives" },
+  "复制示例": { "zh-TW": "複製範例", "en": "Copy example" },
+  "复制失败，请手动复制": {
+    "zh-TW": "複製失敗，請手動複製",
+    "en": "Copy failed. Select the code to copy it manually."
+  },
+  "切换到浅色模式": { "zh-TW": "切換到淺色模式", "en": "Switch to light mode" },
+  "切换到深色模式": { "zh-TW": "切換到深色模式", "en": "Switch to dark mode" },
+  "运行概览": { "zh-TW": "執行概覽", "en": "Operations" },
+  "主题中心": {
+    "zh-TW": "主題中心",
+    "en": "Theme center"
+  },
+  "极简收件箱": {
+    "zh-TW": "極簡收件匣",
+    "en": "Minimal inbox"
+  },
+  "应用主题": { "zh-TW": "套用主題", "en": "Apply theme" },
+  "同时应用到前后台": { "zh-TW": "同時套用到前後台", "en": "Apply to both areas" },
+  "工作台主题": { "zh-TW": "工作臺主題", "en": "Workbench" },
+  "预览主题": { "zh-TW": "預覽主題", "en": "Preview theme" },
+  "恢复经典主题": { "zh-TW": "還原經典主題", "en": "Restore Classic" },
+  "以经典主题打开设置": { "zh-TW": "以經典主題開啟設定", "en": "Open settings in Classic" },
+  "预览使用示例数据，不会应用主题": {
+    "zh-TW": "預覽使用範例資料，不會套用主題",
+    "en": "Preview uses sample data and does not apply the theme."
+  },
+  "新打开的管理页面将使用已保存的主题": {
+    "zh-TW": "新開啟的管理頁面將使用已儲存的主題",
+    "en": "New admin pages will use the saved theme."
+  },
+  "在新标签页查看主题": { "zh-TW": "在新分頁查看主題", "en": "View theme in a new tab" },
+  "例会时间确认": {
+    "zh-TW": "例會時間確認",
+    "en": "Confirm our meeting time"
+  },
+  "下周的例会安排在周三上午十点。": {
+    "zh-TW": "下週的例會安排在週三上午十點。",
+    "en": "Next week’s meeting is on Wednesday at 10 am."
+  },
+  "本周进展": {
+    "zh-TW": "本週進度",
+    "en": "Weekly update"
+  },
+  "项目计划": {
+    "zh-TW": "專案計畫",
+    "en": "Project plan"
+  },
+  "用户前台": {
+    "zh-TW": "使用者前台",
+    "en": "User-facing pages"
+  },
+  "管理后台": {
+    "zh-TW": "管理後台",
+    "en": "Admin dashboard"
+  },
+  "可启用": {
+    "zh-TW": "可啟用",
+    "en": "Available"
+  },
+  "不支持": {
+    "zh-TW": "不支援",
+    "en": "Not supported"
+  },
+  "预览": {
+    "zh-TW": "預覽",
+    "en": "Preview"
+  },
+  "经典主题": {
+    "zh-TW": "經典主題",
+    "en": "Classic"
+  },
+  "外观": {
+    "zh-TW": "外觀",
+    "en": "Appearance"
+  },
+  "正在加载主题设置": {
+    "zh-TW": "正在載入主題設定",
+    "en": "Loading theme settings"
+  },
+  "无法加载主题设置": {
+    "zh-TW": "無法載入主題設定",
+    "en": "Unable to load theme settings"
+  },
+  "当前主题未安装，已回退到经典主题": {
+    "zh-TW": "目前主題未安裝，已回到經典主題",
+    "en": "The configured theme is unavailable. Classic is shown instead."
+  },
+  "你没有修改主题的权限": {
+    "zh-TW": "你沒有修改主題的權限",
+    "en": "You do not have permission to change the theme"
+  },
+  "主题设置已保存": {
+    "zh-TW": "主題設定已儲存",
+    "en": "Theme settings saved"
+  },
+  "无法保存主题设置": {
+    "zh-TW": "無法儲存主題設定",
+    "en": "Unable to save theme settings"
+  },
+  "主题预览失败": {
+    "zh-TW": "主題預覽失敗",
+    "en": "Theme preview failed"
+  },
   "从云端发现备份": { "en": "Discover cloud backups", "zh-TW": "從雲端探索備份" },
   "原 Google Drive 文件夹 ID（可选）": {
     "en": "Original Google Drive folder ID (optional)",
@@ -613,6 +912,13 @@
   "无法读取或保存备份配置，请稍后重试": {
     "zh-TW": "無法讀取或儲存備份設定，請稍後重試",
     "en": "Cannot load or save backup configuration; try again later"
+  },
+  "站点品牌": { "zh-TW": "網站品牌", "en": "Site branding" },
+  "保存网站标题": { "zh-TW": "儲存網站標題", "en": "Save website title" },
+  "网站标题已保存": { "zh-TW": "網站標題已儲存", "en": "Website title saved" },
+  "无法修改站点品牌": {
+    "zh-TW": "無法修改網站品牌",
+    "en": "You do not have permission to edit site branding"
   },
   "网站标题": { "zh-TW": "網站標題", "en": "Website title" },
   "网站图标": { "zh-TW": "網站圖示", "en": "Website icon" },
@@ -5934,5 +6240,24 @@
   "AI 摘要服务未启用": {
     "zh-TW": "AI 摘要服務未啟用",
     "en": "AI summaries are not enabled"
-  }
+  },
+  "桌面尺寸": {
+    "zh-TW": "桌面尺寸",
+    "en": "Desktop size"
+  },
+  "手机尺寸": {
+    "zh-TW": "手機尺寸",
+    "en": "Phone size"
+  },
+  "浅色预览": {
+    "zh-TW": "淺色預覽",
+    "en": "Light preview"
+  },
+  "深色预览": {
+    "zh-TW": "深色預覽",
+    "en": "Dark preview"
+  },
+  "页面加载失败": { "zh-TW": "頁面載入失敗", "en": "Could not load this page" },
+  "使用经典主题打开": { "zh-TW": "使用經典主題開啟", "en": "Open with Classic" },
+  "示例邮件": { "zh-TW": "示例郵件", "en": "Sample message" }
 }
