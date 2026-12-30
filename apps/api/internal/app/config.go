@@ -27,6 +27,9 @@ type Config struct {
 	PublicHostname                  string
 	PublicBaseURL                   string
 	SiteTitle                       string
+	ThemePublicKeys                 string
+	ThemeCatalogPublicKey           string
+	ThemeMarketDisabled             bool
 	SMTPHost                        string
 	SMTPPort                        string
 	SMTPUsername                    string
@@ -113,6 +116,9 @@ func LoadConfig() Config {
 		PublicHostname:                  getenv("LANQIN_PUBLIC_HOSTNAME", "mail.lanqin.local"),
 		PublicBaseURL:                   getenv("LANQIN_PUBLIC_BASE_URL", "http://localhost:5173"),
 		SiteTitle:                       getenv("LANQIN_SITE_TITLE", "LanQin Email"),
+		ThemePublicKeys:                 getenv("LANQIN_THEME_PUBLIC_KEYS", ""),
+		ThemeCatalogPublicKey:           getenv("LANQIN_THEME_CATALOG_PUBLIC_KEY", ""),
+		ThemeMarketDisabled:             !getenvBool("LANQIN_THEME_MARKET_ENABLED", true),
 		SMTPHost:                        getenv("LANQIN_SMTP_HOST", ""),
 		SMTPPort:                        getenv("LANQIN_SMTP_PORT", "25"),
 		SMTPUsername:                    getenv("LANQIN_SMTP_USERNAME", ""),

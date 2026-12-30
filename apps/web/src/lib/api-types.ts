@@ -668,6 +668,7 @@ export type SystemSettings = {
 }
 export type SystemSettingsPayload = Omit<
   SystemSettings,
+  | "siteTitle"
   | "smtpPasswordSet"
   | "turnstileSecretSet"
   | "linuxDoClientSecretSet"
@@ -684,7 +685,10 @@ export type SystemSettingsPayload = Omit<
   externalImapOutlookClientSecret: string
 }
 export type PublicDomain = { id: string; name: string }
+export type UILayoutSettings = { frontLayoutId: string; adminLayoutId: string }
+export type SiteLayout = Pick<UILayoutSettings, "adminLayoutId">
 export type PublicSettings = {
+  frontLayoutId?: string
   openRegistration: boolean
   inviteRegistrationEnabled: boolean
   turnstileEnabled: boolean

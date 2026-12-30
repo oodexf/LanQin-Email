@@ -45,6 +45,11 @@ func concatSQL(driver string, parts ...string) string {
 	return strings.Join(parts, " || ")
 }
 
+// mailboxAddressesSQL aggregates a user's mailbox addresses (upstream helper).
+func mailboxAddressesSQL(driver string) string {
+	return groupConcatSQL(driver, "mb.address")
+}
+
 func permissionGroupRenameSQL(driver string) string {
 	if sqlDialect(driver) == databaseDriverMySQL {
 		return `UPDATE permission_groups SET name=CONCAT(name,' (',id,')') WHERE name=? AND id<>?`

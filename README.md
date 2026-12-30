@@ -12,7 +12,9 @@
 ![Dovecot](https://img.shields.io/badge/Dovecot-4B8BBE)
 ![Rspamd](https://img.shields.io/badge/Rspamd-FFD045)
 
-LanQin Email is a self-hosted full-stack webmail solution. The frontend is built with React + TypeScript + shadcn/ui, the backend uses Go + SQLite, and deployment can run as a single all-in-one container with API, Web, Nginx, Postfix, Dovecot, and Rspamd integrated.
+LanQin Email is self-hosted webmail with a React and TypeScript client, a Go API, and a mail stack built on Postfix, Dovecot, and Rspamd. Use SQLite by default or deploy with PostgreSQL or MySQL.
+
+[Quick start](#quick-start) · [Deployment](./deploy/README.md) · [React themes](#react-themes) · [Open API](./docs/API.md) · [Encrypted backups](./docs/backup.md) · [Verification](#development-and-verification)
 
 Community: [Telegram group](https://t.me/+EhII7MSyi3QwNDQ5)
 
@@ -22,7 +24,8 @@ Community: [Telegram group](https://t.me/+EhII7MSyi3QwNDQ5)
 - **Mailbox enhancements**: contacts, signatures, inbox rules (including automatic forwarding after delivery), sender blacklist, mail statistics, archive read messages, empty Trash/Spam.
 - **Multi-domain / multi-mailbox**: domain management, DKIM key generation, DNS record display and checks, mailbox accounts, address aliases (delivery redirection, not inbox auto-forwarding), catch-all toggle.
 - **Accounts and permissions**: email/password login, Linux.do OAuth2 SSO, session management (changing the password revokes other sessions; an administrator password reset revokes every session and disables that user's API tokens), TOTP two-factor authentication (disabling it requires the current password), Cloudflare Turnstile, user self-service mailbox requests, permission groups/RBAC with per-group quotas for attachment size, send rate, and mailbox count.
-- **Admin panel**: overview checklist, user/permission group/domain/mailbox/alias/all-message management, system settings, mail templates, SMTP testing.
+- **Mailbox access**: switch between local mailboxes, read-only shares and external IMAP accounts. External accounts can use local synchronization or direct remote access.
+- **Admin panel**: manage users, permissions, domains, mailboxes, aliases, messages, system settings and email templates. Preview and apply different React themes to webmail and administration.
 - **Mail service stack**: Postfix delivery, Dovecot IMAP/POP3, Rspamd anti-spam and DKIM signing, Maildir-to-SQLite sync.
 - **Deployment friendly**: default all-in-one single container, plus a multi-container stack for debugging Postfix/Dovecot/Rspamd.
 
@@ -36,23 +39,52 @@ Community: [Telegram group](https://t.me/+EhII7MSyi3QwNDQ5)
 | ![Admin panel system overview](./docs/screenshots/admin-preview.png) | ![Third-party client configuration](./docs/screenshots/client-preview.png) |
 | Manage users, permission groups, domains, mailboxes, aliases, system settings, and send audits. | View IMAP / POP3 / SMTP servers, ports, security modes, and account information in one place. |
 
+## React themes
+
+[Use the GitHub template](https://github.com/LanQin996/LanQin-Email-Theme-Starter/generate) · [Theme submission](https://github.com/LanQin996/LanQin-Email-Themes/issues/new?template=submit-theme.yml) · [Review policy](https://github.com/LanQin996/LanQin-Email-Themes/blob/main/REVIEW_POLICY.md)
+
+The template includes a React studio and a signed release workflow. Submit each version for review. A merge is not publication: the version must appear in a signed catalog. [First catalog: market-1798461019](https://github.com/LanQin996/LanQin-Email-Themes/releases/tag/market-1798461019).
+
+**For your account:** In **Personal settings → Account profile → Appearance → Mailbox theme**, follow the site default or choose Classic, Workbench, Minimal inbox, Ink or a signed theme made available by a super admin. Click **Save theme**. Save any drafts, then reload. It affects only your signed-in mailbox and profile, not sign-in, registration, administration or other accounts. If your choice becomes unavailable, you follow the site default. Open `/profile?layout=classic` for temporary recovery.
+
+**For the site:** In **System settings → Appearance & themes → Theme center**, preview and apply defaults separately for webmail and administration. Minimal inbox is front-only. After verifying a publisher’s key and configuring `LANQIN_THEME_PUBLIC_KEYS` on the API, a super admin can upload a signed ZIP or install it from a public GitHub Release. Installation neither applies the theme nor makes it selectable. Enable **Allow users to select** for each reviewed front-end package separately. [Administration and recovery (中文)](./docs/layouts.md)
+
+**Theme center → Theme marketplace (v1.6.0):** Preview Folio (纸序, webmail and admin) and Grove (青屿, webmail only). The API bundles and verifies both. Super admins can install them offline, then apply or roll back a version manually.
+
+**Community themes:** The API trusts the official catalog key by default. Only a super admin clicking **Sync community catalog** fetches the index. Turning off **Allow marketplace and GitHub connections** blocks sync, downloads and update checks, not the verified cache or installed themes. It does **not** revoke packages. [Trust settings and recovery](docs/themes.en.md#theme-marketplace).
+
+**Building a theme?** Download `LanQin-React-Theme-Starter-<tag>.zip` from the matching GitHub Release and extract it. This is a development project with a frozen `pnpm-lock.yaml`, **not** a theme to upload. With Node.js 24 LTS and pnpm 10.34.10, run the last two commands in the folder containing `package.json`. Alternatively, run all four from the repository root to generate a sibling project:
+
+```sh
+pnpm --dir apps/web run create:theme ../../../my-lanqin-theme
+cd ../my-lanqin-theme
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open the local URL printed by Vite. Start with **Component library → front.reader**, or edit `src/themes/ink/views.tsx`. The SDK supplies the existing mail controls. Ship reviewed source in the Web build or generate a separate signed ZIP.
+
+**Upgrading to v1.5.0:** The profile page no longer needs a separate `profile-*.js` download after switching themes. Deploy matching Web and API versions and update the proxy rules. Before downgrading, restore built-in defaults and withdraw ZIP choices. See the developer guide for cache and rollback steps.
+
+[Developer guide](./docs/themes.en.md) · [中文开发指南](./docs/themes.md) · [Component reference (中文)](./apps/web/scripts/theme-starter/COMPONENTS.md) · [Ink source](./apps/web/src/themes/ink/)
+
 ## Repository Structure
 
 ```text
 .
-├── apps/api              # Go API, SQLite schema, mail sync, and business logic
-├── apps/web              # React/Vite Webmail and admin panel
-├── deploy                # Docker Compose, image build, Postfix/Dovecot/Rspamd config
-└── .github/workflows     # Docker image release workflows
+├── apps/api              # Go API, database support and mail processing
+├── apps/web              # React/Vite webmail, admin UI, theme SDK and starter
+├── deploy                # Compose files, image builds and mail service configuration
+├── docs                  # API, deployment, theme and backup guides
+└── .github/workflows     # CI and release workflows
 ```
 
 ## Requirements
 
 ### Development
 
-- Go 1.27+
-- Node.js 20+
-- pnpm 10.28.2 (can be enabled through corepack)
+- API: Go 1.27.5 or later (see [go.mod](./apps/api/go.mod)).
+- Web and theme studio: Node.js 24 LTS and pnpm 10.34.10. The standalone theme build also uses the system `tar` command.
 
 ### Deployment
 
@@ -80,7 +112,7 @@ Frontend (new terminal):
 ```bash
 cd apps/web
 corepack enable
-corepack prepare pnpm@10.28.2 --activate
+corepack prepare pnpm@10.34.10 --activate
 pnpm install
 pnpm run dev
 ```
@@ -98,7 +130,8 @@ A server only needs the Compose files and configuration under `deploy/`; buildin
 
 ```bash
 cd deploy
-cp .env.example .env
+# First setup only. Keep an existing configuration.
+if [ ! -e .env ]; then cp .env.example .env; fi
 # Edit .env: domain, public URL, admin email, admin password, etc.
 docker compose pull
 docker compose up -d
@@ -193,6 +226,9 @@ See [`deploy/.env.example`](./deploy/.env.example) for the full configuration. C
 | `LANQIN_ALLOW_INSECURE_HTTP` | Allow non-HTTPS cookies; useful for local debugging. Also gates the localhost CORS allowance | `false` |
 | `LANQIN_TRUSTED_PROXY_COUNT` | Number of trusted reverse proxies in front of the API. `0` ignores forwarding headers and uses the TCP peer address; the bundled Compose setup puts Nginx in front, so it sets `1` | `0` |
 | `LANQIN_OPEN_REGISTRATION` | Enable public registration | `false` |
+| `LANQIN_THEME_MARKET_ENABLED` | Allow super admins to enable remote theme operations. False or invalid values force them off. | `true` |
+| `LANQIN_THEME_CATALOG_PUBLIC_KEY` | Blank trusts the official catalog key. Supply one Ed25519 public key (base64 SPKI DER) to replace it, or `off` to disable the catalog and installed community modules. | Blank |
+| `LANQIN_THEME_PUBLIC_KEYS` | Independent trusted publisher keys for manual ZIP and GitHub installations (comma-separated) | Blank |
 | `LANQIN_TWO_FACTOR_ENABLED` | Global 2FA feature toggle | `false` |
 | `LANQIN_TURNSTILE_ENABLED` | Enable Turnstile | `false` |
 | `LANQIN_SMTP_HOST` / `LANQIN_SMTP_PORT` | Webmail outbound SMTP | `127.0.0.1` / `25` |
@@ -261,19 +297,15 @@ External integrations should use the versioned `/api/open/v1` endpoints with sco
 
 ## Development and Verification
 
+Start at the repository root. Run the API checks in a subshell so the Web commands still run from the root.
+
 ```bash
-# API tests
-cd apps/api
-go test ./...
-
-# Web checks and build
-cd apps/web
-pnpm run check
-
-# Single-container source build verification
-cd deploy
-docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+(cd apps/api && gofmt -l . && go vet ./... && go test ./...)
+pnpm install --frozen-lockfile --filter lanqin-email-web...
+pnpm --dir apps/web run check
 ```
+
+`gofmt -l .` should print no filenames. The Web check includes component rules, translations, ESLint, formatting, theme tests, TypeScript and a production build. For a Docker source build, use a separate test environment with its own configuration; see the [deployment guide](./deploy/README.md).
 
 ## Production Notes
 
